@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.swp
+*.tfstate
+*.tfstate.*
+*.tfplan
+.terraform/
+crash.log
+*.pem
+kubeconfig
+Appcode.zip

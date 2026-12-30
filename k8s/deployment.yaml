@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: todo-backend
+  namespace: todo-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: todo-backend
+  template:
+    metadata:
+      labels:
+        app: todo-backend
+    spec:
+      serviceAccountName: todo-backend-sa
+      containers:
+        - name: backend
+          image: 172549290948.dkr.ecr.ap-south-1.amazonaws.com/todo-backend:v1
+          ports:
+            - containerPort: 5000
+          env:
+            - name: AWS_REGION
+              value: ap-south-1
+            - name: DYNAMODB_TABLE
+              value: todo-tasks
+            - name: PORT
+              value: "5000"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: todo-frontend
+  namespace: todo-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: todo-frontend
+  template:
+    metadata:
+      labels:
+        app: todo-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: 172549290948.dkr.ecr.ap-south-1.amazonaws.com/todo-frontend:v2
+          ports:
+            - containerPort: 80
